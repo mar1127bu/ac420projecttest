@@ -377,8 +377,8 @@ with data_tab:
     (statistically, the strength of the direction of the linear relationship
     between stock A and stock B).
 
-    **Annualized Volatility:** Dispersion of the fluctuations away from the
-    average return within a year.
+    **Annualized Volatility:** Dispersion of the fluctuations away from the average 
+    for a stock’s/portfolio’s return within a year measured as standard deviation per year.
 
     **Maximum Drawdown:** Observed historical maximum loss on a stock/portfolio
     over a given period from peak to trough.

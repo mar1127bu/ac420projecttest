@@ -187,13 +187,15 @@ d.metric(f'Beta vs {benchmark}', f'{beta:.2f}' if np.isfinite(beta) else 'N/A')
 
 
 
-# Organizes the app into four tabs for different types of portfolio analysis
-risk_tab, diversification_tab, stress_tab, data_tab, source_tab = st.tabs([
+# Organizes the app into six tabs for portfolio analysis and documentation
+risk_tab, diversification_tab, stress_tab, data_tab, source_tab, attribution_tab = st.tabs([
     'Risk overview',
     'Diversification & sectors',
     'Stress testing',
     'Data, Methodology, and Definitions',
-    'Python Source Code']) 
+    'Python Source Code',
+    'Code Sources & Attribution'])
+
 # Creates the risk overview section of the application
 with risk_tab:
     left, right = st.columns(2)
@@ -398,3 +400,55 @@ with source_tab:
 
     except Exception as exc:
         st.error(f'Unable to display source code: {exc}')
+
+
+# Displays the coding resources, AI assistance, and sources used to develop the application
+with attribution_tab:
+    st.header('Code Sources, Libraries & Attribution')
+
+    st.markdown("""
+    This application was developed using coding techniques introduced in AC420 lectures, open-source Python libraries, and AI-assisted code generation.
+    """)
+
+    st.subheader('1. AI Assistance')
+
+    st.markdown("""
+    **LLM Code Generation (OpenAI ChatGPT):** Used to assist with developing, modifying, and debugging the Python code for the following application features:
+
+    - **Application layout:** Creating the multi-tab Streamlit interface, interactive sidebar, user inputs, and financial metric displays.
+    - **Portfolio weight system:** Automatically assigning equal weights, retaining customized weights, creating a reset button, and validating portfolio weights.
+    - **Data retrieval and preparation:** Downloading historical stock prices, caching data, handling missing values, and validating user inputs.
+    - **Portfolio risk analysis:** Implementing financial calculations using Pandas and NumPy and generating dynamic portfolio risk insights.
+    - **Hierarchical clustering:** Implementing unsupervised machine learning using SciPy and creating a reordered correlation heatmap.
+    - **Sector allocation:** Grouping stocks by sector and calculating their respective portfolio allocations.
+    - **Historical stress testing:** Developing historical scenario simulations, customizable investment amounts, and dollar-based performance calculations.
+    - **Data visualizations:** Creating interactive donut charts, bar charts, line charts, heatmaps, and financial tables.
+    """)
+
+    st.subheader('2. AC420 Lecture Coding Resources')
+
+    st.markdown("""
+    - **Lectures 15 and 16 - Equity Valuation:** Applied the techniques of importing Pandas and yfinance, prompting users for stock ticker symbols, and accessing company information through Yahoo Finance. The ticker input was adapted using AI to accommodate multiple stocks.
+    - **Lectures 16 and 17 - Comparable Market Ratios:** Adapted the technique of looping through multiple stock tickers, retrieving company-specific information using `yf.Ticker().info`, and implementing `try` and `except` statements for error handling. This technique was applied to retrieve sector classifications rather than valuation information.
+    - **Lecture 17 - CAPM and Fama-French Regression:** Applied the Pandas techniques of importing CSV files using `pd.read_csv()` and renaming DataFrame columns using `.rename()`. These techniques were incorporated into the optional sector mapping upload and data preparation for visualizations.
+    """)
+
+    st.subheader('3. Open-Source Libraries & Documentation')
+
+    st.markdown("""
+    - **Streamlit (`streamlit`):** Used to build the web application, organize tabs, create interactive inputs, manage session state, and display financial metrics and tables. Reference: [Streamlit Documentation](https://docs.streamlit.io/)
+    - **NumPy (`numpy`):** Used for numerical calculations, matrix operations, square root calculations, and correlation distance calculations. Reference: [NumPy Documentation](https://numpy.org/doc/)
+    - **Pandas (`pandas`):** Used to organize historical stock data, calculate returns, clean missing values, calculate statistical relationships, and group data by sector. Reference: [Pandas Documentation](https://pandas.pydata.org/docs/)
+    - **Yahoo Finance (`yfinance`):** Used to retrieve historical adjusted stock prices and company sector classifications. Reference: [yfinance Documentation](https://ranaroussi.github.io/yfinance/)
+    - **Plotly (`plotly`):** Used to create interactive portfolio allocation charts, risk contribution charts, correlation heatmaps, and historical performance visualizations. Reference: [Plotly Documentation](https://plotly.com/python/)
+    - **SciPy (`scipy`):** Used to implement average-linkage hierarchical clustering through `linkage()`, `leaves_list()`, and `squareform()`. Reference: [SciPy Documentation](https://docs.scipy.org/doc/scipy/reference/cluster.hierarchy.html)
+    - **Python I/O (`io`):** Used to process uploaded CSV files through `io.BytesIO()`. Reference: [Python I/O Documentation](https://docs.python.org/3/library/io.html)
+    """)
+
+    st.subheader('4. Data Sources')
+
+    st.markdown("""
+    - **Yahoo Finance:** Primary source of historical adjusted stock prices and company sector classifications. Reference: [Yahoo Finance](https://finance.yahoo.com/)
+    - **Wharton Research Data Services (WRDS):** The application supports optional CSV uploads containing stock ticker and sector classifications. Reference: [WRDS](https://wrds-www.wharton.upenn.edu/)
+    """)
+

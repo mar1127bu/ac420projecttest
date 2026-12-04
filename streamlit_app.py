@@ -361,6 +361,8 @@ with data_tab:
                        file_name='portfolio_daily_returns.csv', mime='text/csv')
 
     # Displays the key financial definitions
+
+    # Displays the key financial definitions
     st.subheader('Key Definitions')
 
     st.markdown("""
@@ -370,7 +372,7 @@ with data_tab:
     stocks, since a movement in one could be offset by movements in the other
     stocks in the portfolio.
 
-    **Beta:** The ratio of how sensitive a stock’s/portfolio’s return is to
+    **Beta:** The ratio of how sensitive a stock's/portfolio's return is to
     changes in the return of the market at large (mathematically, the covariance
     of the returns of the stock and the market divided by the variance of the
     return of the market).
@@ -379,12 +381,28 @@ with data_tab:
     (statistically, the strength of the direction of the linear relationship
     between stock A and stock B).
 
-    **Annualized Volatility:** Dispersion of the fluctuations away from the average 
-    for a stock’s/portfolio’s return within a year measured as standard deviation per year.
+    **Covariance:** The degree to which the returns of 2 stocks move together,
+    given that both have moved away from the average (statistically, the direction
+    and magnitude of the relationship between stock A and stock B. Unlike
+    correlation, its strength is not standardized, and it is expressed in the
+    measurement's original units).
+
+    **Annualized Volatility:** Dispersion of the fluctuations away from the
+    average for a stock's/portfolio's return within a year, measured as
+    standard deviation per year.
 
     **Maximum Drawdown:** Observed historical maximum loss on a stock/portfolio
     over a given period from peak to trough.
+
+    **Hierarchical Clustering:** Machine learning technique that groups data
+    based on patterns and similarities in tree-like clusters (identified
+    patterns lead clusters to merge or split accordingly).
+
+    **Historical Stress Testing:** A type of backtest that evaluates
+    stock/portfolio performance during a specified period of time (primarily,
+    during times of high volatility and market downturn).
     """)
+
 
 
 # Displays the complete Python source code of the application

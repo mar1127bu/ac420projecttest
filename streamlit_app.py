@@ -189,10 +189,10 @@ d.metric(f'Beta vs {benchmark}', f'{beta:.2f}' if np.isfinite(beta) else 'N/A')
 
 # Organizes the app into six tabs for portfolio analysis and documentation
 risk_tab, diversification_tab, stress_tab, data_tab, source_tab, attribution_tab = st.tabs([
-    'Risk overview',
-    'Diversification & sectors',
-    'Stress testing',
-    'Data, Methodology, and Definitions',
+    'Risk Overview',
+    'Diversification & Sectors',
+    'Stress Testing',
+    'Data, Definitions, and Instructions',
     'Python Source Code',
     'Code Sources & Attribution'])
 
@@ -346,24 +346,84 @@ with stress_tab:
 
 
 
-# Creates a section explaining the data sources, financial formulas, machine learning methodology, and limitations
+# Creates the data, definitions, and instructions section
 with data_tab:
-    st.markdown('''**Data:** Yahoo Finance historical adjusted prices via `yfinance`, updated when the 1-hour cache expires. Optional WRDS-derived sector mapping CSV.
 
-**Portfolio model:** Daily simple returns; annualized covariance = daily covariance × 252; annualized volatility = square root of weighted covariance. Component risk contribution uses each holding’s covariance with the portfolio, weighted and scaled by total volatility.
+    st.header('Data, Methodology, and Definitions')
 
-**Clustering:** Average-linkage agglomerative hierarchical clustering using correlation distance `sqrt(2 × (1 − correlation))`.
+    # Explains the data sources, financial formulas, machine learning methodology, and limitations
+    st.subheader('Data and Methodology')
 
-**Limitations:** Historical relationships can change. Stocks with missing overlapping price history may be excluded from analysis dates; survivorship bias and data-vendor gaps are possible. Do not treat these metrics as investment advice.''')
+    st.markdown("""
+    **Data:** Yahoo Finance historical adjusted prices via `yfinance`, updated when the 1-hour cache expires. Optional WRDS-derived sector mapping CSV.
 
-    # Allows users to download historical daily stock returns as a CSV file for further analysis
-    st.download_button('Download analyzed daily returns (CSV)', returns.to_csv().encode('utf-8'),
-                       file_name='portfolio_daily_returns.csv', mime='text/csv')
+    **Portfolio model:** Daily simple returns; annualized covariance = daily covariance × 252; annualized volatility = square root of weighted covariance. Component risk contribution uses each holding’s covariance with the portfolio, weighted and scaled by total volatility.
+
+    **Clustering:** Average-linkage agglomerative hierarchical clustering using correlation distance `sqrt(2 × (1 − correlation))`.
+
+    **Limitations:** Historical relationships can change. Stocks with missing overlapping price history may be excluded from analysis dates; survivorship bias and data-vendor gaps are possible. Do not treat these metrics as investment advice.
+    """)
+
+    # Allows users to download historical daily stock returns as a CSV file
+    st.download_button(
+        'Download analyzed daily returns (CSV)',
+        returns.to_csv().encode('utf-8'),
+        file_name='portfolio_daily_returns.csv',
+        mime='text/csv'
+    )
+
+    st.divider()
+
+    # Provides instructions on how to navigate and use the application
+    st.header('Instructions and Tips on how to use the app')
+
+    st.subheader('Analysis Statistics Horizontal Ribbon')
+
+    st.markdown("""
+    - The top half of the screen contains most of the information pertaining to the inputted portfolio. This information is displayed regardless of the tab selected.
+    - Here the user can observe the reference period used for calculations, annualized volatility, annualized historical return, maximum drawdown, and the beta of the portfolio relative to the reference ticker (SPY by default).
+    - Beneath these statistics are the different tabs that can be viewed. The user can select the tab to display by clicking on the desired tab.
+    """)
+
+    st.subheader('Portfolio Setup Vertical Ribbon')
+
+    st.markdown("""
+    - On the left side of the screen there is a vertical ribbon that allows users to input their portfolio parameters. This is the Portfolio Setup (all subsequent instructions within this section refer to items inside this ribbon) and it is always displayed regardless of the tab selected.
+    - Inside the box labeled “Stock tickers (comma-separated)” users can input their list of stocks in the portfolio. It is key that the tickers inputted are correct, and the format adheres to what the app expects: 2 to 12 stock tickers, each separated by a comma.
+    - In the section labeled “Portfolio weights (%)” users can input the weight of each stock within the portfolio. By default the app assumes equal weight, though users can input whatever weight matches their portfolio. These weights can be adjusted by either pressing the + or - signs next to a stock’s weight in order to adjust by 1bp at a time. Alternatively, the user can type into the weight box their desired weight (note: when manually adjusting weights the user must make sure that all of the weights add up to 100%. If this condition is not met the app will stop working and alert the user of either under or over allocating portfolio weights).
+    - In the box labeled “Analysis period” the user can adjust the time frame from which the data used for calculations is retrieved. From the drop down menu the user can select 2y, 5y, and 10y.
+    - In the box labeled “Benchmark for beta” the user can input the ticker symbol to serve as a reference point when comparing to the beta of the portfolio (by default, it assumes SPY which has a beta of 1).
+    """)
+
+    st.subheader('Risk Overview Tab')
+
+    st.markdown("""
+    - Displays graphs and tables representing each stock's weight within the portfolio, and how much they contribute to the portfolio’s overall risk.
+    - Users can use this to determine what are the main causes of volatility within the portfolio.
+    """)
+
+    st.subheader('Diversification and Sectors Tab')
+
+    st.markdown("""
+    - Displays a heatmap of the correlation matrix of the stocks and the hierarchical clustering of the stocks based on daily returns. Additionally, it displays the weight of each sector (technology, healthcare, etc.) within the portfolio.
+    - Users can use this to determine avenues for diversifying their portfolio further by comparing how closely related stocks are to one another, and evaluating how other sectors might contribute to the portfolio.
+    """)
+
+    st.subheader('Stress Testing')
+
+    st.markdown("""
+    - In the “Historical market downturn simulation” section users can select the period for which they want to conduct their stress test.
+    - In the box labeled “Choose scenario” users can either choose from the drop down menu the COVID-19 selloff or 2022 bear market as preset options, or alternatively elect to determine a custom range.
+    - If the user elects to choose a custom range, 2 additional boxes will appear below, prompting the user to select a start and end date. To select a date the user must press either of the boxes and a calendar will appear. A date will not be selected until the user clicks on a specific day in the calendar.
+    - The user can also input their initial investment. It is $10k by default, though it can be adjusted by $100 at a time by pressing the + or - signs next to the box, or alternatively the user can manually type the desired amount.
+    - The tab displays the following descriptive statistics: return over selected period, worst drawdown within period, ending portfolio value, and historical gain/loss.
+    - The tab also displays a line graph showing the portfolio value over the selected time, and a bar chart showing the breakdown of the return based on each of the constituent stocks.
+    """)
+
+    st.divider()
 
     # Displays the key financial definitions
-
-    # Displays the key financial definitions
-    st.subheader('Key Definitions')
+    st.header('Key Definitions')
 
     st.markdown("""
     **Diversification:** A portfolio is diversified when it is made up of stocks
@@ -402,6 +462,7 @@ with data_tab:
     stock/portfolio performance during a specified period of time (primarily,
     during times of high volatility and market downturn).
     """)
+
 
 
 

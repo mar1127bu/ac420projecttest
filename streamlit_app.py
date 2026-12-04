@@ -418,6 +418,7 @@ with data_tab:
     - The user can also input their initial investment. It is $10k by default, though it can be adjusted by $100 at a time by pressing the + or - signs next to the box, or alternatively the user can manually type the desired amount.
     - The tab displays the following descriptive statistics: return over selected period, worst drawdown within period, ending portfolio value, and historical gain/loss.
     - The tab also displays a line graph showing the portfolio value over the selected time, and a bar chart showing the breakdown of the return based on each of the constituent stocks.
+    - Users can use this to test the resilience of their portfolio to market shocks and observe which stocks within the portfolio are most vulnerable
     """)
 
     st.divider()
